@@ -495,6 +495,8 @@ export default class UIConfigHelper {
     formatIconStylesUIConf.content.formatIconMonoColor.value = nowPlayingScreen.formatIconMonoColor;
     formatIconStylesUIConf.content.formatIconSize.value = nowPlayingScreen.formatIconSize;
     formatIconStylesUIConf.content.formatIconMargin.value = nowPlayingScreen.formatIconMargin;
+    formatIconStylesUIConf.content.formatResolutionBesideIcon.value = nowPlayingScreen.formatResolutionBesideIcon;
+    formatIconStylesUIConf.content.formatCodecIcon.value = nowPlayingScreen.formatCodecIcon;
 
     albumartStylesUIConf.content.albumartVisibility.value = nowPlayingScreen.albumartVisibility;
     albumartStylesUIConf.content.albumartSize.value = {

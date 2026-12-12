@@ -1391,7 +1391,9 @@
           "formatIconStyle",
           "formatIconMonoColor",
           "formatIconSize",
-          "formatIconMargin"
+          "formatIconMargin",
+          "formatResolutionBesideIcon",
+          "formatCodecIcon"
         ]
       },
       "content": [
@@ -1442,6 +1444,20 @@
           "doc": "TRANSLATE.NOW_PLAYING_DOC_FORMAT_ICON_MARGIN",
           "label": "TRANSLATE.NOW_PLAYING_MARGIN",
           "value": ""
+        },
+        {
+          "id": "formatResolutionBesideIcon",
+          "element": "switch",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_FORMAT_RESOLUTION_BESIDE_ICON",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_RESOLUTION_BESIDE_ICON",
+          "value": false
+        },
+        {
+          "id": "formatCodecIcon",
+          "element": "switch",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_FORMAT_CODEC_ICON",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_CODEC_ICON",
+          "value": false
         }
       ]
     },
