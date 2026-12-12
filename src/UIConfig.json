@@ -1404,7 +1404,8 @@
           "formatIconSize",
           "formatIconMargin",
           "formatResolutionBesideIcon",
-          "formatCodecIcon"
+          "formatCodecIcon",
+          "formatResolutionOffset"
         ]
       },
       "content": [
@@ -1469,6 +1470,14 @@
           "doc": "TRANSLATE.NOW_PLAYING_DOC_FORMAT_CODEC_ICON",
           "label": "TRANSLATE.NOW_PLAYING_FORMAT_CODEC_ICON",
           "value": false
+        },
+        {
+          "id": "formatResolutionOffset",
+          "type": "text",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_FORMAT_RESOLUTION_OFFSET",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_RESOLUTION_OFFSET",
+          "value": ""
         }
       ]
     },

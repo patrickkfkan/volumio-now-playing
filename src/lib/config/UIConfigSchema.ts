@@ -137,7 +137,8 @@ export type UIConfigSectionContentKeyOf<K extends UIConfigSectionKey> =
     'formatIconSize' | 
     'formatIconMargin' | 
     'formatResolutionBesideIcon' | 
-    'formatCodecIcon' :
+    'formatCodecIcon' | 
+    'formatResolutionOffset' :
 
   K extends 'section_widget_styles' ?
     'widgetColors' | 
@@ -498,6 +499,7 @@ export type UIConfigElementOf<K extends UIConfigSectionKey, C extends UIConfigSe
     C extends 'formatIconMargin' ? UIConfigInput<K, 'text'> :
     C extends 'formatResolutionBesideIcon' ? UIConfigSwitch<K> :
     C extends 'formatCodecIcon' ? UIConfigSwitch<K> :
+    C extends 'formatResolutionOffset' ? UIConfigInput<K, 'text'> :
     never
   ) : 
 
