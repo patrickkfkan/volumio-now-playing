@@ -151,6 +151,34 @@ export function font(filename: string, res: express.Response) {
   }
 }
 
+/**
+ * Volumio's format icons (`/app/assets-common/format-icons/*.svg`), served from this app's origin.
+ * The client uses an icon as a CSS mask to draw it in one colour, and a mask image must be same-origin
+ * or CORS-enabled; Volumio serves the icons without CORS headers.
+ */
+export async function formatIcon(filename: string, res: express.Response) {
+  if (!/^[A-Za-z0-9_-]+\.svg$/.test(filename)) {
+    return res.sendStatus(404);
+  }
+  try {
+    const response = await fetch(`http://127.0.0.1:3000/app/assets-common/format-icons/${filename}`);
+    if (!response.ok) {
+      return res.sendStatus(response.status === 404 ? 404 : 502);
+    }
+    // Volumio answers a missing icon with its web page (200, text/html)
+    if (!(response.headers.get('content-type') || '').includes('svg')) {
+      return res.sendStatus(404);
+    }
+    res.set('Content-Type', 'image/svg+xml');
+    res.set('Cache-Control', 'public, max-age=86400');
+    res.send(Buffer.from(await response.arrayBuffer()));
+  }
+  catch (error: any) {
+    np.getLogger().error(np.getErrorMessage(`[now-playing] Error fetching format icon ${filename}`, error, true));
+    res.sendStatus(502);
+  }
+}
+
 function getNowPlayingURL(req: express.Request) {
   return `${req.protocol}://${req.hostname}:${np.getConfigValue('port')}`;
 }

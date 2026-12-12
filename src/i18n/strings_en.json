@@ -359,5 +359,17 @@
   "NOW_PLAYING_ERR_DELETE_BACKUP": "Failed to delete backup: {}",
   "NOW_PLAYING_DOC_QUERY_MUSIC_SERVICES": "Whether to query the relevant music service plugin for metadata.",
   "NOW_PLAYING_DOC_ENABLE_SYNCED_LYRICS": "If disabled, synced lyrics will be displayed as plain text.",
-  "NOW_PLAYING_DOC_SYNCED_LYRICS_DELAY": "Shifts the synced lyrics timing (in milliseconds) forwards or backwards."
+  "NOW_PLAYING_DOC_SYNCED_LYRICS_DELAY": "Shifts the synced lyrics timing (in milliseconds) forwards or backwards.",
+  "NOW_PLAYING_FORMAT_ICON": "- Format icon",
+  "NOW_PLAYING_FORMAT_RESOLUTION": "- Quality (sample rate, bit depth...)",
+  "NOW_PLAYING_FORMAT_ICON_STYLES": "Format Icon Styles",
+  "NOW_PLAYING_FORMAT_ICON_COLORS": "Colors",
+  "NOW_PLAYING_FORMAT_ICON_ORIGINAL": "As drawn",
+  "NOW_PLAYING_FORMAT_ICON_MONO": "One color",
+  "NOW_PLAYING_FONT_STYLE": "- Font",
+  "NOW_PLAYING_DOC_FORMAT_ICON": "For the format icon shown on its own (switch it on under Text Styles > Visibility). 'One color' draws the icon in the color below.",
+  "NOW_PLAYING_DOC_FORMAT_ICON_SIZE": "Value for CSS 'height' property (e.g. 30px). Leave empty to use the media info font size.",
+  "NOW_PLAYING_DOC_FORMAT_ICON_MARGIN": "Value for CSS 'margin' property (e.g. 10px 0px 0px 0px). Leave empty to use the media info margin.",
+  "NOW_PLAYING_DOCKED_FORMAT_ICON": "Dock Component - Format Icon",
+  "NOW_PLAYING_DOCKED_FORMAT_RESOLUTION": "Dock Component - Quality"
 }

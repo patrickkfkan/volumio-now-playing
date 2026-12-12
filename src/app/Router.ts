@@ -36,4 +36,9 @@ router.get('/font/:file', (req, res) => {
   handler.font(file, res);
 });
 
+router.get('/format-icon/:file', (req, res) => {
+  const {file} = req.params;
+  handler.formatIcon(file, res).catch((error: unknown) => stdLogError('formatIcon', error));
+});
+
 export default router;

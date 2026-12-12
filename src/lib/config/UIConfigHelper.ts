@@ -83,6 +83,24 @@ export default class UIConfigHelper {
     return Number(value) || '';
   }
 
+  static getPlacementLabel(placement: string) {
+    switch (placement) {
+      case 'top-left': return np.getI18n('NOW_PLAYING_POSITION_TOP_LEFT');
+      case 'top': return np.getI18n('NOW_PLAYING_POSITION_TOP');
+      case 'top-right': return np.getI18n('NOW_PLAYING_POSITION_TOP_RIGHT');
+      case 'left': return np.getI18n('NOW_PLAYING_POSITION_LEFT');
+      case 'right': return np.getI18n('NOW_PLAYING_POSITION_RIGHT');
+      case 'bottom-left': return np.getI18n('NOW_PLAYING_POSITION_BOTTOM_LEFT');
+      case 'bottom': return np.getI18n('NOW_PLAYING_POSITION_BOTTOM');
+      case 'bottom-right': return np.getI18n('NOW_PLAYING_POSITION_BOTTOM_RIGHT');
+      default: return '';
+    }
+  }
+
+  static getFormatIconStyleLabel(style: string) {
+    return style === 'mono' ? np.getI18n('NOW_PLAYING_FORMAT_ICON_MONO') : np.getI18n('NOW_PLAYING_FORMAT_ICON_ORIGINAL');
+  }
+
   static async populate(uiconf: ObservedUIConfig) {
     const daemonUIConf = uiconf.section_daemon;
     const localizationUIConf = uiconf.section_localization;
@@ -102,6 +120,9 @@ export default class UIConfigHelper {
     const dockedClockUIConf = uiconf.section_docked_clock;
     const dockedWeatherUIConf = uiconf.section_docked_weather;
     const dockedMediaFormatUIConf = uiconf.section_docked_media_format;
+    const formatIconStylesUIConf = uiconf.section_format_icon_style;
+    const dockedFormatIconUIConf = uiconf.section_docked_format_icon;
+    const dockedFormatResolutionUIConf = uiconf.section_docked_format_resolution;
     const idleScreenUIConf = uiconf.section_idle_view;
     const extraScreensUIConf = uiconf.section_extra_screens;
     const kioskUIConf = uiconf.section_kiosk;
@@ -300,6 +321,8 @@ export default class UIConfigHelper {
     textStylesUIConf.content.artistVisibility.value = nowPlayingScreen.artistVisibility;
     textStylesUIConf.content.albumVisibility.value = nowPlayingScreen.albumVisibility;
     textStylesUIConf.content.mediaInfoVisibility.value = nowPlayingScreen.mediaInfoVisibility;
+    textStylesUIConf.content.formatIconVisibility.value = nowPlayingScreen.formatIconVisibility;
+    textStylesUIConf.content.formatResolutionVisibility.value = nowPlayingScreen.formatResolutionVisibility;
 
     textStylesUIConf.content.fontStyles.value = {
       value: nowPlayingScreen.fontStyles,
@@ -310,6 +333,7 @@ export default class UIConfigHelper {
       { el: textStylesUIConf.content.artistFontStyle, value: nowPlayingScreen.artistFontStyle },
       { el: textStylesUIConf.content.albumFontStyle, value: nowPlayingScreen.albumFontStyle },
       { el: textStylesUIConf.content.mediaInfoFontStyle, value: nowPlayingScreen.mediaInfoFontStyle },
+      { el: textStylesUIConf.content.formatResolutionFontStyle, value: nowPlayingScreen.formatResolutionFontStyle },
       { el: textStylesUIConf.content.seekTimeFontStyle, value: nowPlayingScreen.seekTimeFontStyle },
       { el: textStylesUIConf.content.metadataFontStyle, value: nowPlayingScreen.metadataFontStyle }
     );
@@ -322,6 +346,7 @@ export default class UIConfigHelper {
     textStylesUIConf.content.artistFontSize.value = nowPlayingScreen.artistFontSize;
     textStylesUIConf.content.albumFontSize.value = nowPlayingScreen.albumFontSize;
     textStylesUIConf.content.mediaInfoFontSize.value = nowPlayingScreen.mediaInfoFontSize;
+    textStylesUIConf.content.formatResolutionFontSize.value = nowPlayingScreen.formatResolutionFontSize;
     textStylesUIConf.content.seekTimeFontSize.value = nowPlayingScreen.seekTimeFontSize;
     textStylesUIConf.content.metadataFontSize.value = nowPlayingScreen.metadataFontSize;
     textStylesUIConf.content.syncedLyricsCurrentLineFontSize.value = nowPlayingScreen.syncedLyricsCurrentLineFontSize;
@@ -334,6 +359,7 @@ export default class UIConfigHelper {
     textStylesUIConf.content.artistFontColor.value = nowPlayingScreen.artistFontColor;
     textStylesUIConf.content.albumFontColor.value = nowPlayingScreen.albumFontColor;
     textStylesUIConf.content.mediaInfoFontColor.value = nowPlayingScreen.mediaInfoFontColor;
+    textStylesUIConf.content.formatResolutionFontColor.value = nowPlayingScreen.formatResolutionFontColor;
     textStylesUIConf.content.seekTimeFontColor.value = nowPlayingScreen.seekTimeFontColor;
     textStylesUIConf.content.metadataFontColor.value = nowPlayingScreen.metadataFontColor;
     textStylesUIConf.content.syncedLyricsColor.value = nowPlayingScreen.syncedLyricsColor;
@@ -347,6 +373,7 @@ export default class UIConfigHelper {
     textStylesUIConf.content.artistMargin.value = nowPlayingScreen.artistMargin;
     textStylesUIConf.content.albumMargin.value = nowPlayingScreen.albumMargin;
     textStylesUIConf.content.mediaInfoMargin.value = nowPlayingScreen.mediaInfoMargin;
+    textStylesUIConf.content.formatResolutionMargin.value = nowPlayingScreen.formatResolutionMargin;
 
     textStylesUIConf.content.textAlignmentH.value = {
       value: nowPlayingScreen.textAlignmentH,
@@ -412,6 +439,8 @@ export default class UIConfigHelper {
     textStylesUIConf.content.trackInfoArtistOrder.value = this.sanitizeNumberInput(nowPlayingScreen.trackInfoArtistOrder);
     textStylesUIConf.content.trackInfoAlbumOrder.value = this.sanitizeNumberInput(nowPlayingScreen.trackInfoAlbumOrder);
     textStylesUIConf.content.trackInfoMediaInfoOrder.value = this.sanitizeNumberInput(nowPlayingScreen.trackInfoMediaInfoOrder);
+    textStylesUIConf.content.trackInfoFormatIconOrder.value = this.sanitizeNumberInput(nowPlayingScreen.trackInfoFormatIconOrder);
+    textStylesUIConf.content.trackInfoFormatResolutionOrder.value = this.sanitizeNumberInput(nowPlayingScreen.trackInfoFormatResolutionOrder);
 
     textStylesUIConf.content.trackInfoMarqueeTitle.value = nowPlayingScreen.trackInfoMarqueeTitle;
 
@@ -456,6 +485,17 @@ export default class UIConfigHelper {
     /**
      * Albumart Styles conf
      */
+    /**
+     * Format icon styles (the icon shown on its own)
+     */
+    formatIconStylesUIConf.content.formatIconStyle.value = {
+      value: nowPlayingScreen.formatIconStyle,
+      label: this.getFormatIconStyleLabel(nowPlayingScreen.formatIconStyle)
+    };
+    formatIconStylesUIConf.content.formatIconMonoColor.value = nowPlayingScreen.formatIconMonoColor;
+    formatIconStylesUIConf.content.formatIconSize.value = nowPlayingScreen.formatIconSize;
+    formatIconStylesUIConf.content.formatIconMargin.value = nowPlayingScreen.formatIconMargin;
+
     albumartStylesUIConf.content.albumartVisibility.value = nowPlayingScreen.albumartVisibility;
     albumartStylesUIConf.content.albumartSize.value = {
       value: nowPlayingScreen.albumartSize,
@@ -1110,6 +1150,57 @@ export default class UIConfigHelper {
       dockedMediaFormatUIConf.content = [dockedMediaFormatUIConf.content.enabled] as any;
       if (dockedMediaFormatUIConf.saveButton) {
         dockedMediaFormatUIConf.saveButton.data = ['enabled'];
+      }
+    }
+
+    /**
+     * Docked Format Icon
+     */
+    const dockedFormatIcon = nowPlayingScreen.dockedFormatIcon;
+    dockedFormatIconUIConf.content.enabled.value = dockedFormatIcon.enabled;
+    dockedFormatIconUIConf.content.placement.value = {
+      value: dockedFormatIcon.placement,
+      label: this.getPlacementLabel(dockedFormatIcon.placement)
+    };
+    dockedFormatIconUIConf.content.displayOrder.value = this.sanitizeNumberInput(dockedFormatIcon.displayOrder);
+    dockedFormatIconUIConf.content.iconStyle.value = {
+      value: dockedFormatIcon.iconStyle,
+      label: this.getFormatIconStyleLabel(dockedFormatIcon.iconStyle)
+    };
+    dockedFormatIconUIConf.content.iconMonoColor.value = dockedFormatIcon.iconMonoColor;
+    dockedFormatIconUIConf.content.iconSize.value = dockedFormatIcon.iconSize;
+    dockedFormatIconUIConf.content.margin.value = dockedFormatIcon.margin;
+    if (!dockedFormatIcon.enabled) {
+      dockedFormatIconUIConf.content = [dockedFormatIconUIConf.content.enabled] as any;
+      if (dockedFormatIconUIConf.saveButton) {
+        dockedFormatIconUIConf.saveButton.data = ['enabled'];
+      }
+    }
+
+    /**
+     * Docked Format Resolution (quality)
+     */
+    const dockedFormatResolution = nowPlayingScreen.dockedFormatResolution;
+    dockedFormatResolutionUIConf.content.enabled.value = dockedFormatResolution.enabled;
+    dockedFormatResolutionUIConf.content.placement.value = {
+      value: dockedFormatResolution.placement,
+      label: this.getPlacementLabel(dockedFormatResolution.placement)
+    };
+    dockedFormatResolutionUIConf.content.displayOrder.value = this.sanitizeNumberInput(dockedFormatResolution.displayOrder);
+    dockedFormatResolutionUIConf.content.fontSettings.value = {
+      value: dockedFormatResolution.fontSettings,
+      label: dockedFormatResolution.fontSettings == 'default' ? np.getI18n('NOW_PLAYING_DEFAULT') : np.getI18n('NOW_PLAYING_CUSTOM')
+    };
+    FontHelper.fillUIConfSelectElements(
+      { el: dockedFormatResolutionUIConf.content.fontStyle, value: dockedFormatResolution.fontStyle }
+    );
+    dockedFormatResolutionUIConf.content.fontSize.value = dockedFormatResolution.fontSize;
+    dockedFormatResolutionUIConf.content.fontColor.value = dockedFormatResolution.fontColor;
+    dockedFormatResolutionUIConf.content.margin.value = dockedFormatResolution.margin;
+    if (!dockedFormatResolution.enabled) {
+      dockedFormatResolutionUIConf.content = [dockedFormatResolutionUIConf.content.enabled] as any;
+      if (dockedFormatResolutionUIConf.saveButton) {
+        dockedFormatResolutionUIConf.saveButton.data = ['enabled'];
       }
     }
 

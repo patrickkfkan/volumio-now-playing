@@ -530,11 +530,14 @@
           "artistVisibility",
           "albumVisibility",
           "mediaInfoVisibility",
+          "formatIconVisibility",
+          "formatResolutionVisibility",
           "fontStyles",
           "titleFontStyle",
           "artistFontStyle",
           "albumFontStyle",
           "mediaInfoFontStyle",
+          "formatResolutionFontStyle",
           "seekTimeFontStyle",
           "metadataFontStyle",
           "fontSizes",
@@ -542,6 +545,7 @@
           "artistFontSize",
           "albumFontSize",
           "mediaInfoFontSize",
+          "formatResolutionFontSize",
           "seekTimeFontSize",
           "metadataFontSize",
           "syncedLyricsCurrentLineFontSize",
@@ -550,6 +554,7 @@
           "artistFontColor",
           "albumFontColor",
           "mediaInfoFontColor",
+          "formatResolutionFontColor",
           "seekTimeFontColor",
           "metadataFontColor",
           "syncedLyricsColor",
@@ -559,6 +564,7 @@
           "artistMargin",
           "albumMargin",
           "mediaInfoMargin",
+          "formatResolutionMargin",
           "textAlignmentH",
           "textAlignmentV",
           "textAlignmentLyrics",
@@ -571,6 +577,8 @@
           "trackInfoArtistOrder",
           "trackInfoAlbumOrder",
           "trackInfoMediaInfoOrder",
+          "trackInfoFormatIconOrder",
+          "trackInfoFormatResolutionOrder",
           "trackInfoMarqueeTitle"
         ]
       },
@@ -629,6 +637,26 @@
           "element": "switch",
           "label": "TRANSLATE.NOW_PLAYING_MEDIA_INFO",
           "value": true,
+          "visibleIf": {
+            "field": "trackInfoVisibility",
+            "value": "custom"
+          }
+        },
+        {
+          "id": "formatIconVisibility",
+          "element": "switch",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_ICON",
+          "value": false,
+          "visibleIf": {
+            "field": "trackInfoVisibility",
+            "value": "custom"
+          }
+        },
+        {
+          "id": "formatResolutionVisibility",
+          "element": "switch",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_RESOLUTION",
+          "value": false,
           "visibleIf": {
             "field": "trackInfoVisibility",
             "value": "custom"
@@ -719,6 +747,26 @@
           "type": "text",
           "element": "select",
           "label": "TRANSLATE.NOW_PLAYING_MEDIA_INFO",
+          "value": {
+            "value": "",
+            "label": "TRANSLATE.NOW_PLAYING_DEFAULT"
+          },
+          "options": [
+            {
+              "value": "",
+              "label": "TRANSLATE.NOW_PLAYING_DEFAULT"
+            }
+          ],
+          "visibleIf": {
+            "field": "fontStyles",
+            "value": "custom"
+          }
+        },
+        {
+          "id": "formatResolutionFontStyle",
+          "type": "text",
+          "element": "select",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_RESOLUTION",
           "value": {
             "value": "",
             "label": "TRANSLATE.NOW_PLAYING_DEFAULT"
@@ -845,6 +893,18 @@
           }
         },
         {
+          "id": "formatResolutionFontSize",
+          "type": "text",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_CSS_FONT_SIZE",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_RESOLUTION",
+          "value": "",
+          "visibleIf": {
+            "field": "fontSizes",
+            "value": "custom"
+          }
+        },
+        {
           "id": "seekTimeFontSize",
           "type": "text",
           "element": "input",
@@ -944,6 +1004,18 @@
           "element": "input",
           "doc": "TRANSLATE.NOW_PLAYING_DOC_CSS_COLOR",
           "label": "TRANSLATE.NOW_PLAYING_MEDIA_INFO",
+          "value": "",
+          "visibleIf": {
+            "field": "fontColors",
+            "value": "custom"
+          }
+        },
+        {
+          "id": "formatResolutionFontColor",
+          "type": "color",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_CSS_COLOR",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_RESOLUTION",
           "value": "",
           "visibleIf": {
             "field": "fontColors",
@@ -1060,8 +1132,22 @@
           "doc": "TRANSLATE.NOW_PLAYING_DOC_CSS_MARGIN",
           "label": "TRANSLATE.NOW_PLAYING_MEDIA_INFO",
           "value": "",
+          "visibleIf": {
+            "field": "textMargins",
+            "value": "custom"
+          }
+        },
+        {
+          "id": "formatResolutionMargin",
+          "type": "text",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_CSS_MARGIN",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_RESOLUTION",
+          "value": "",
           "attributes": [
-            { "style": "margin-bottom: 32px;" }
+            {
+              "style": "margin-bottom: 32px;"
+            }
           ],
           "visibleIf": {
             "field": "textMargins",
@@ -1259,11 +1345,103 @@
           }
         },
         {
+          "id": "trackInfoFormatIconOrder",
+          "type": "number",
+          "element": "input",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_ICON",
+          "value": "",
+          "visibleIf": {
+            "field": "trackInfoOrder",
+            "value": "custom"
+          }
+        },
+        {
+          "id": "trackInfoFormatResolutionOrder",
+          "type": "number",
+          "element": "input",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_RESOLUTION",
+          "value": "",
+          "visibleIf": {
+            "field": "trackInfoOrder",
+            "value": "custom"
+          }
+        },
+        {
           "id": "trackInfoMarqueeTitle",
           "element": "switch",
           "label": "TRANSLATE.NOW_PLAYING_TRACK_INFO_MARQUEE_TITLE",
           "doc": "TRANSLATE.NOW_PLAYING_DOC_TRACK_INFO_MARQUEE_TITLE",
           "value": false
+        }
+      ]
+    },
+    {
+      "id": "section_format_icon_style",
+      "element": "section",
+      "label": "TRANSLATE.NOW_PLAYING_FORMAT_ICON_STYLES",
+      "icon": "fa-css3",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "user_interface/now_playing",
+        "method": "configSaveFormatIconStyles"
+      },
+      "saveButton": {
+        "label": "TRANSLATE.NOW_PLAYING_SAVE",
+        "data": [
+          "formatIconStyle",
+          "formatIconMonoColor",
+          "formatIconSize",
+          "formatIconMargin"
+        ]
+      },
+      "content": [
+        {
+          "id": "formatIconStyle",
+          "element": "select",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_FORMAT_ICON",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_ICON_COLORS",
+          "value": {
+            "value": "original",
+            "label": "TRANSLATE.NOW_PLAYING_FORMAT_ICON_ORIGINAL"
+          },
+          "options": [
+            {
+              "value": "original",
+              "label": "TRANSLATE.NOW_PLAYING_FORMAT_ICON_ORIGINAL"
+            },
+            {
+              "value": "mono",
+              "label": "TRANSLATE.NOW_PLAYING_FORMAT_ICON_MONO"
+            }
+          ]
+        },
+        {
+          "id": "formatIconMonoColor",
+          "type": "color",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_CSS_COLOR",
+          "label": "TRANSLATE.NOW_PLAYING_COLOR_LI",
+          "value": "",
+          "visibleIf": {
+            "field": "formatIconStyle",
+            "value": "mono"
+          }
+        },
+        {
+          "id": "formatIconSize",
+          "type": "text",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_FORMAT_ICON_SIZE",
+          "label": "TRANSLATE.NOW_PLAYING_ICON_SIZE",
+          "value": ""
+        },
+        {
+          "id": "formatIconMargin",
+          "type": "text",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_FORMAT_ICON_MARGIN",
+          "label": "TRANSLATE.NOW_PLAYING_MARGIN",
+          "value": ""
         }
       ]
     },
@@ -3382,6 +3560,291 @@
             "field": "iconSettings",
             "value": "custom"
           }
+        }
+      ]
+    },
+    {
+      "id": "section_docked_format_icon",
+      "element": "section",
+      "label": "TRANSLATE.NOW_PLAYING_DOCKED_FORMAT_ICON",
+      "icon": "fa-music",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "user_interface/now_playing",
+        "method": "configSaveDockedFormatIconSettings"
+      },
+      "saveButton": {
+        "label": "TRANSLATE.NOW_PLAYING_SAVE",
+        "data": [
+          "enabled",
+          "placement",
+          "displayOrder",
+          "iconStyle",
+          "iconMonoColor",
+          "iconSize",
+          "margin"
+        ]
+      },
+      "content": [
+        {
+          "id": "enabled",
+          "element": "switch",
+          "doc": "",
+          "label": "TRANSLATE.NOW_PLAYING_ENABLED",
+          "value": false
+        },
+        {
+          "id": "placement",
+          "element": "select",
+          "label": "TRANSLATE.NOW_PLAYING_PLACEMENT",
+          "value": {
+            "value": "top-left",
+            "label": "TRANSLATE.NOW_PLAYING_POSITION_TOP_LEFT"
+          },
+          "options": [
+            {
+              "value": "top-left",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_TOP_LEFT"
+            },
+            {
+              "value": "top",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_TOP"
+            },
+            {
+              "value": "top-right",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_TOP_RIGHT"
+            },
+            {
+              "value": "left",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_LEFT"
+            },
+            {
+              "value": "right",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_RIGHT"
+            },
+            {
+              "value": "bottom-left",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_BOTTOM_LEFT"
+            },
+            {
+              "value": "bottom",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_BOTTOM"
+            },
+            {
+              "value": "bottom-right",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_BOTTOM_RIGHT"
+            }
+          ]
+        },
+        {
+          "id": "displayOrder",
+          "type": "number",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_DOCK_COMPONENT_ORDER",
+          "label": "TRANSLATE.NOW_PLAYING_DOCK_COMPONENT_ORDER",
+          "value": ""
+        },
+        {
+          "id": "iconStyle",
+          "element": "select",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_ICON_COLORS",
+          "value": {
+            "value": "original",
+            "label": "TRANSLATE.NOW_PLAYING_FORMAT_ICON_ORIGINAL"
+          },
+          "options": [
+            {
+              "value": "original",
+              "label": "TRANSLATE.NOW_PLAYING_FORMAT_ICON_ORIGINAL"
+            },
+            {
+              "value": "mono",
+              "label": "TRANSLATE.NOW_PLAYING_FORMAT_ICON_MONO"
+            }
+          ]
+        },
+        {
+          "id": "iconMonoColor",
+          "type": "color",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_CSS_COLOR",
+          "label": "TRANSLATE.NOW_PLAYING_COLOR_LI",
+          "value": "",
+          "visibleIf": {
+            "field": "iconStyle",
+            "value": "mono"
+          }
+        },
+        {
+          "id": "iconSize",
+          "type": "text",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_CSS_HEIGHT",
+          "label": "TRANSLATE.NOW_PLAYING_ICON_SIZE",
+          "value": ""
+        },
+        {
+          "id": "margin",
+          "type": "text",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_CSS_MARGIN",
+          "label": "TRANSLATE.NOW_PLAYING_MARGIN",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "section_docked_format_resolution",
+      "element": "section",
+      "label": "TRANSLATE.NOW_PLAYING_DOCKED_FORMAT_RESOLUTION",
+      "icon": "fa-music",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "user_interface/now_playing",
+        "method": "configSaveDockedFormatResolutionSettings"
+      },
+      "saveButton": {
+        "label": "TRANSLATE.NOW_PLAYING_SAVE",
+        "data": [
+          "enabled",
+          "placement",
+          "displayOrder",
+          "fontSettings",
+          "fontStyle",
+          "fontSize",
+          "fontColor",
+          "margin"
+        ]
+      },
+      "content": [
+        {
+          "id": "enabled",
+          "element": "switch",
+          "doc": "",
+          "label": "TRANSLATE.NOW_PLAYING_ENABLED",
+          "value": false
+        },
+        {
+          "id": "placement",
+          "element": "select",
+          "label": "TRANSLATE.NOW_PLAYING_PLACEMENT",
+          "value": {
+            "value": "top-left",
+            "label": "TRANSLATE.NOW_PLAYING_POSITION_TOP_LEFT"
+          },
+          "options": [
+            {
+              "value": "top-left",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_TOP_LEFT"
+            },
+            {
+              "value": "top",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_TOP"
+            },
+            {
+              "value": "top-right",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_TOP_RIGHT"
+            },
+            {
+              "value": "left",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_LEFT"
+            },
+            {
+              "value": "right",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_RIGHT"
+            },
+            {
+              "value": "bottom-left",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_BOTTOM_LEFT"
+            },
+            {
+              "value": "bottom",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_BOTTOM"
+            },
+            {
+              "value": "bottom-right",
+              "label": "TRANSLATE.NOW_PLAYING_POSITION_BOTTOM_RIGHT"
+            }
+          ]
+        },
+        {
+          "id": "displayOrder",
+          "type": "number",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_DOCK_COMPONENT_ORDER",
+          "label": "TRANSLATE.NOW_PLAYING_DOCK_COMPONENT_ORDER",
+          "value": ""
+        },
+        {
+          "id": "fontSettings",
+          "element": "select",
+          "label": "TRANSLATE.NOW_PLAYING_FONT_SETTINGS",
+          "value": {
+            "value": "default",
+            "label": "TRANSLATE.NOW_PLAYING_DEFAULT"
+          },
+          "options": [
+            {
+              "value": "default",
+              "label": "TRANSLATE.NOW_PLAYING_DEFAULT"
+            },
+            {
+              "value": "custom",
+              "label": "TRANSLATE.NOW_PLAYING_CUSTOM"
+            }
+          ]
+        },
+        {
+          "id": "fontStyle",
+          "type": "text",
+          "element": "select",
+          "label": "TRANSLATE.NOW_PLAYING_FONT_STYLE",
+          "value": {
+            "value": "",
+            "label": "TRANSLATE.NOW_PLAYING_DEFAULT"
+          },
+          "options": [
+            {
+              "value": "",
+              "label": "TRANSLATE.NOW_PLAYING_DEFAULT"
+            }
+          ],
+          "visibleIf": {
+            "field": "fontSettings",
+            "value": "custom"
+          }
+        },
+        {
+          "id": "fontSize",
+          "type": "text",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_CSS_FONT_SIZE",
+          "label": "TRANSLATE.NOW_PLAYING_SIZE",
+          "value": "",
+          "visibleIf": {
+            "field": "fontSettings",
+            "value": "custom"
+          }
+        },
+        {
+          "id": "fontColor",
+          "type": "color",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_CSS_COLOR",
+          "label": "TRANSLATE.NOW_PLAYING_COLOR_LI",
+          "value": "",
+          "visibleIf": {
+            "field": "fontSettings",
+            "value": "custom"
+          }
+        },
+        {
+          "id": "margin",
+          "type": "text",
+          "element": "input",
+          "doc": "TRANSLATE.NOW_PLAYING_DOC_CSS_MARGIN",
+          "label": "TRANSLATE.NOW_PLAYING_MARGIN",
+          "value": ""
         }
       ]
     },
