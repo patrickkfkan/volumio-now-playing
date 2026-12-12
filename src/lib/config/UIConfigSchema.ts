@@ -81,6 +81,7 @@ export type UIConfigSectionContentKeyOf<K extends UIConfigSectionKey> =
     'mediaInfoVisibility' | 
     'formatIconVisibility' | 
     'formatResolutionVisibility' | 
+    'formatResolutionBold' | 
     'fontStyles' | 
     'titleFontStyle' | 
     'artistFontStyle' | 
@@ -438,6 +439,7 @@ export type UIConfigElementOf<K extends UIConfigSectionKey, C extends UIConfigSe
     C extends 'mediaInfoVisibility' ? UIConfigSwitch<K> :
     C extends 'formatIconVisibility' ? UIConfigSwitch<K> :
     C extends 'formatResolutionVisibility' ? UIConfigSwitch<K> :
+    C extends 'formatResolutionBold' ? UIConfigSwitch<K> :
     C extends 'fontStyles' ? UIConfigSelect<K> :
     C extends 'titleFontStyle' ? UIConfigSelect<K> :
     C extends 'artistFontStyle' ? UIConfigSelect<K> :

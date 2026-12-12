@@ -197,6 +197,7 @@ class ControllerNowPlaying {
       mediaInfoVisibility: data.mediaInfoVisibility,
       formatIconVisibility: data.formatIconVisibility,
       formatResolutionVisibility: data.formatResolutionVisibility,
+      formatResolutionBold: data.formatResolutionBold,
       fontStyles: data.fontStyles.value,
       titleFontStyle: data.titleFontStyle.value,
       artistFontStyle: data.artistFontStyle.value,

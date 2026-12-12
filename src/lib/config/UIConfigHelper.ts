@@ -323,6 +323,7 @@ export default class UIConfigHelper {
     textStylesUIConf.content.mediaInfoVisibility.value = nowPlayingScreen.mediaInfoVisibility;
     textStylesUIConf.content.formatIconVisibility.value = nowPlayingScreen.formatIconVisibility;
     textStylesUIConf.content.formatResolutionVisibility.value = nowPlayingScreen.formatResolutionVisibility;
+    textStylesUIConf.content.formatResolutionBold.value = nowPlayingScreen.formatResolutionBold;
 
     textStylesUIConf.content.fontStyles.value = {
       value: nowPlayingScreen.fontStyles,

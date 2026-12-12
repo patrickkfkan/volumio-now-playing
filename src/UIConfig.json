@@ -532,6 +532,7 @@
           "mediaInfoVisibility",
           "formatIconVisibility",
           "formatResolutionVisibility",
+          "formatResolutionBold",
           "fontStyles",
           "titleFontStyle",
           "artistFontStyle",
@@ -656,6 +657,16 @@
           "id": "formatResolutionVisibility",
           "element": "switch",
           "label": "TRANSLATE.NOW_PLAYING_FORMAT_RESOLUTION",
+          "value": false,
+          "visibleIf": {
+            "field": "trackInfoVisibility",
+            "value": "custom"
+          }
+        },
+        {
+          "id": "formatResolutionBold",
+          "element": "switch",
+          "label": "TRANSLATE.NOW_PLAYING_FORMAT_RESOLUTION_BOLD",
           "value": false,
           "visibleIf": {
             "field": "trackInfoVisibility",

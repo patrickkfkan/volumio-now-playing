@@ -375,5 +375,6 @@
   "NOW_PLAYING_FORMAT_RESOLUTION_BESIDE_ICON": "Quality beside the icon",
   "NOW_PLAYING_DOC_FORMAT_RESOLUTION_BESIDE_ICON": "Shows the quality (Text Styles) on the same line as the format icon, to its right. Both must be switched on under Text Styles > Visibility.",
   "NOW_PLAYING_FORMAT_CODEC_ICON": "Codec as icon",
-  "NOW_PLAYING_DOC_FORMAT_CODEC_ICON": "In the quality, shows the codec as its icon (e.g. the FLAC icon) in place of its name, when the format icon shows something else (e.g. Spotify). Same height and colours as the format icon."
+  "NOW_PLAYING_DOC_FORMAT_CODEC_ICON": "In the quality, shows the codec as its icon (e.g. the FLAC icon) in place of its name, when the format icon shows something else (e.g. Spotify). Same height and colours as the format icon.",
+  "NOW_PLAYING_FORMAT_RESOLUTION_BOLD": "- Quality in bold"
 }
