@@ -10,6 +10,7 @@ export type UIConfigSectionKey =
               'section_content_region' | 
               'section_layouts' | 
               'section_text_styles' | 
+              'section_format_icon_style' | 
               'section_widget_styles' | 
               'section_album_art_style' | 
               'section_background_style' | 
@@ -20,6 +21,8 @@ export type UIConfigSectionKey =
               'section_docked_clock' | 
               'section_docked_weather' | 
               'section_docked_media_format' | 
+              'section_docked_format_icon' | 
+              'section_docked_format_resolution' | 
               'section_idle_view' | 
               'section_extra_screens' | 
               'section_kiosk' | 
@@ -76,11 +79,15 @@ export type UIConfigSectionContentKeyOf<K extends UIConfigSectionKey> =
     'artistVisibility' | 
     'albumVisibility' | 
     'mediaInfoVisibility' | 
+    'formatIconVisibility' | 
+    'formatResolutionVisibility' | 
+    'formatResolutionBold' | 
     'fontStyles' | 
     'titleFontStyle' | 
     'artistFontStyle' | 
     'albumFontStyle' | 
     'mediaInfoFontStyle' | 
+    'formatResolutionFontStyle' | 
     'seekTimeFontStyle' | 
     'metadataFontStyle' | 
     'fontSizes' | 
@@ -88,6 +95,7 @@ export type UIConfigSectionContentKeyOf<K extends UIConfigSectionKey> =
     'artistFontSize' | 
     'albumFontSize' | 
     'mediaInfoFontSize' | 
+    'formatResolutionFontSize' | 
     'seekTimeFontSize' | 
     'metadataFontSize' | 
     'syncedLyricsCurrentLineFontSize' | 
@@ -96,6 +104,7 @@ export type UIConfigSectionContentKeyOf<K extends UIConfigSectionKey> =
     'artistFontColor' | 
     'albumFontColor' | 
     'mediaInfoFontColor' | 
+    'formatResolutionFontColor' | 
     'seekTimeFontColor' | 
     'metadataFontColor' | 
     'syncedLyricsColor' | 
@@ -105,6 +114,7 @@ export type UIConfigSectionContentKeyOf<K extends UIConfigSectionKey> =
     'artistMargin' | 
     'albumMargin' | 
     'mediaInfoMargin' | 
+    'formatResolutionMargin' | 
     'textAlignmentH' | 
     'textAlignmentV' | 
     'textAlignmentLyrics' | 
@@ -117,7 +127,18 @@ export type UIConfigSectionContentKeyOf<K extends UIConfigSectionKey> =
     'trackInfoArtistOrder' | 
     'trackInfoAlbumOrder' | 
     'trackInfoMediaInfoOrder' | 
+    'trackInfoFormatIconOrder' | 
+    'trackInfoFormatResolutionOrder' | 
     'trackInfoMarqueeTitle' :
+
+  K extends 'section_format_icon_style' ?
+    'formatIconStyle' | 
+    'formatIconMonoColor' | 
+    'formatIconSize' | 
+    'formatIconMargin' | 
+    'formatResolutionBesideIcon' | 
+    'formatCodecIcon' | 
+    'formatResolutionOffset' :
 
   K extends 'section_widget_styles' ?
     'widgetColors' | 
@@ -248,6 +269,25 @@ export type UIConfigSectionContentKeyOf<K extends UIConfigSectionKey> =
     'placement' | 
     'displayOrder' | 
     'fontSettings' | 
+    'fontSize' | 
+    'fontColor' | 
+    'margin' :
+
+  K extends 'section_docked_format_icon' ?
+    'enabled' | 
+    'placement' | 
+    'displayOrder' | 
+    'iconStyle' | 
+    'iconMonoColor' | 
+    'iconSize' | 
+    'margin' :
+
+  K extends 'section_docked_format_resolution' ?
+    'enabled' | 
+    'placement' | 
+    'displayOrder' | 
+    'fontSettings' | 
+    'fontStyle' | 
     'fontSize' | 
     'fontColor' | 
     'margin' :
@@ -398,11 +438,15 @@ export type UIConfigElementOf<K extends UIConfigSectionKey, C extends UIConfigSe
     C extends 'artistVisibility' ? UIConfigSwitch<K> :
     C extends 'albumVisibility' ? UIConfigSwitch<K> :
     C extends 'mediaInfoVisibility' ? UIConfigSwitch<K> :
+    C extends 'formatIconVisibility' ? UIConfigSwitch<K> :
+    C extends 'formatResolutionVisibility' ? UIConfigSwitch<K> :
+    C extends 'formatResolutionBold' ? UIConfigSwitch<K> :
     C extends 'fontStyles' ? UIConfigSelect<K> :
     C extends 'titleFontStyle' ? UIConfigSelect<K> :
     C extends 'artistFontStyle' ? UIConfigSelect<K> :
     C extends 'albumFontStyle' ? UIConfigSelect<K> :
     C extends 'mediaInfoFontStyle' ? UIConfigSelect<K> :
+    C extends 'formatResolutionFontStyle' ? UIConfigSelect<K> :
     C extends 'seekTimeFontStyle' ? UIConfigSelect<K> :
     C extends 'metadataFontStyle' ? UIConfigSelect<K> :
     C extends 'fontSizes' ? UIConfigSelect<K> :
@@ -410,6 +454,7 @@ export type UIConfigElementOf<K extends UIConfigSectionKey, C extends UIConfigSe
     C extends 'artistFontSize' ? UIConfigInput<K, 'text'> :
     C extends 'albumFontSize' ? UIConfigInput<K, 'text'> :
     C extends 'mediaInfoFontSize' ? UIConfigInput<K, 'text'> :
+    C extends 'formatResolutionFontSize' ? UIConfigInput<K, 'text'> :
     C extends 'seekTimeFontSize' ? UIConfigInput<K, 'text'> :
     C extends 'metadataFontSize' ? UIConfigInput<K, 'text'> :
     C extends 'syncedLyricsCurrentLineFontSize' ? UIConfigInput<K, 'text'> :
@@ -418,6 +463,7 @@ export type UIConfigElementOf<K extends UIConfigSectionKey, C extends UIConfigSe
     C extends 'artistFontColor' ? UIConfigInput<K, 'color'> :
     C extends 'albumFontColor' ? UIConfigInput<K, 'color'> :
     C extends 'mediaInfoFontColor' ? UIConfigInput<K, 'color'> :
+    C extends 'formatResolutionFontColor' ? UIConfigInput<K, 'color'> :
     C extends 'seekTimeFontColor' ? UIConfigInput<K, 'color'> :
     C extends 'metadataFontColor' ? UIConfigInput<K, 'color'> :
     C extends 'syncedLyricsColor' ? UIConfigInput<K, 'color'> :
@@ -427,6 +473,7 @@ export type UIConfigElementOf<K extends UIConfigSectionKey, C extends UIConfigSe
     C extends 'artistMargin' ? UIConfigInput<K, 'text'> :
     C extends 'albumMargin' ? UIConfigInput<K, 'text'> :
     C extends 'mediaInfoMargin' ? UIConfigInput<K, 'text'> :
+    C extends 'formatResolutionMargin' ? UIConfigInput<K, 'text'> :
     C extends 'textAlignmentH' ? UIConfigSelect<K> :
     C extends 'textAlignmentV' ? UIConfigSelect<K> :
     C extends 'textAlignmentLyrics' ? UIConfigSelect<K> :
@@ -439,7 +486,20 @@ export type UIConfigElementOf<K extends UIConfigSectionKey, C extends UIConfigSe
     C extends 'trackInfoArtistOrder' ? UIConfigInput<K, 'number'> :
     C extends 'trackInfoAlbumOrder' ? UIConfigInput<K, 'number'> :
     C extends 'trackInfoMediaInfoOrder' ? UIConfigInput<K, 'number'> :
+    C extends 'trackInfoFormatIconOrder' ? UIConfigInput<K, 'number'> :
+    C extends 'trackInfoFormatResolutionOrder' ? UIConfigInput<K, 'number'> :
     C extends 'trackInfoMarqueeTitle' ? UIConfigSwitch<K> :
+    never
+  ) : 
+
+  K extends 'section_format_icon_style' ? (
+    C extends 'formatIconStyle' ? UIConfigSelect<K> :
+    C extends 'formatIconMonoColor' ? UIConfigInput<K, 'color'> :
+    C extends 'formatIconSize' ? UIConfigInput<K, 'text'> :
+    C extends 'formatIconMargin' ? UIConfigInput<K, 'text'> :
+    C extends 'formatResolutionBesideIcon' ? UIConfigSwitch<K> :
+    C extends 'formatCodecIcon' ? UIConfigSwitch<K> :
+    C extends 'formatResolutionOffset' ? UIConfigInput<K, 'text'> :
     never
   ) : 
 
@@ -590,6 +650,29 @@ export type UIConfigElementOf<K extends UIConfigSectionKey, C extends UIConfigSe
     C extends 'placement' ? UIConfigSelect<K> :
     C extends 'displayOrder' ? UIConfigInput<K, 'number'> :
     C extends 'fontSettings' ? UIConfigSelect<K> :
+    C extends 'fontSize' ? UIConfigInput<K, 'text'> :
+    C extends 'fontColor' ? UIConfigInput<K, 'color'> :
+    C extends 'margin' ? UIConfigInput<K, 'text'> :
+    never
+  ) : 
+
+  K extends 'section_docked_format_icon' ? (
+    C extends 'enabled' ? UIConfigSwitch<K> :
+    C extends 'placement' ? UIConfigSelect<K> :
+    C extends 'displayOrder' ? UIConfigInput<K, 'number'> :
+    C extends 'iconStyle' ? UIConfigSelect<K> :
+    C extends 'iconMonoColor' ? UIConfigInput<K, 'color'> :
+    C extends 'iconSize' ? UIConfigInput<K, 'text'> :
+    C extends 'margin' ? UIConfigInput<K, 'text'> :
+    never
+  ) : 
+
+  K extends 'section_docked_format_resolution' ? (
+    C extends 'enabled' ? UIConfigSwitch<K> :
+    C extends 'placement' ? UIConfigSelect<K> :
+    C extends 'displayOrder' ? UIConfigInput<K, 'number'> :
+    C extends 'fontSettings' ? UIConfigSelect<K> :
+    C extends 'fontStyle' ? UIConfigSelect<K> :
     C extends 'fontSize' ? UIConfigInput<K, 'text'> :
     C extends 'fontColor' ? UIConfigInput<K, 'color'> :
     C extends 'margin' ? UIConfigInput<K, 'text'> :

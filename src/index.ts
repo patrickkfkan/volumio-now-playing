@@ -187,17 +187,23 @@ class ControllerNowPlaying {
     const trackInfoArtistOrder = data.trackInfoArtistOrder !== '' ? parseInt(data.trackInfoArtistOrder, 10) : '';
     const trackInfoAlbumOrder = data.trackInfoAlbumOrder !== '' ? parseInt(data.trackInfoAlbumOrder, 10) : '';
     const trackInfoMediaInfoOrder = data.trackInfoMediaInfoOrder !== '' ? parseInt(data.trackInfoMediaInfoOrder, 10) : '';
+    const trackInfoFormatIconOrder = data.trackInfoFormatIconOrder !== '' ? parseInt(data.trackInfoFormatIconOrder, 10) : '';
+    const trackInfoFormatResolutionOrder = data.trackInfoFormatResolutionOrder !== '' ? parseInt(data.trackInfoFormatResolutionOrder, 10) : '';
     const apply: {[k in keyof NowPlayingScreenSettings]: any} = {
       trackInfoVisibility: data.trackInfoVisibility.value,
       titleVisibility: data.titleVisibility,
       artistVisibility: data.artistVisibility,
       albumVisibility: data.albumVisibility,
       mediaInfoVisibility: data.mediaInfoVisibility,
+      formatIconVisibility: data.formatIconVisibility,
+      formatResolutionVisibility: data.formatResolutionVisibility,
+      formatResolutionBold: data.formatResolutionBold,
       fontStyles: data.fontStyles.value,
       titleFontStyle: data.titleFontStyle.value,
       artistFontStyle: data.artistFontStyle.value,
       albumFontStyle: data.albumFontStyle.value,
       mediaInfoFontStyle: data.mediaInfoFontStyle.value,
+      formatResolutionFontStyle: data.formatResolutionFontStyle.value,
       seekTimeFontStyle: data.seekTimeFontStyle.value,
       metadataFontStyle: data.metadataFontStyle.value,
       fontSizes: data.fontSizes.value,
@@ -205,6 +211,7 @@ class ControllerNowPlaying {
       artistFontSize: data.artistFontSize,
       albumFontSize: data.albumFontSize,
       mediaInfoFontSize: data.mediaInfoFontSize,
+      formatResolutionFontSize: data.formatResolutionFontSize,
       seekTimeFontSize: data.seekTimeFontSize,
       metadataFontSize: data.metadataFontSize,
       syncedLyricsCurrentLineFontSize: data.syncedLyricsCurrentLineFontSize,
@@ -213,6 +220,7 @@ class ControllerNowPlaying {
       artistFontColor: data.artistFontColor,
       albumFontColor: data.albumFontColor,
       mediaInfoFontColor: data.mediaInfoFontColor,
+      formatResolutionFontColor: data.formatResolutionFontColor,
       seekTimeFontColor: data.seekTimeFontColor,
       metadataFontColor: data.metadataFontColor,
       syncedLyricsColor: data.syncedLyricsColor,
@@ -225,6 +233,7 @@ class ControllerNowPlaying {
       artistMargin: data.artistMargin,
       albumMargin: data.albumMargin,
       mediaInfoMargin: data.mediaInfoMargin,
+      formatResolutionMargin: data.formatResolutionMargin,
       maxLines: data.maxLines.value,
       maxTitleLines,
       maxArtistLines,
@@ -234,6 +243,8 @@ class ControllerNowPlaying {
       trackInfoArtistOrder,
       trackInfoAlbumOrder,
       trackInfoMediaInfoOrder,
+      trackInfoFormatIconOrder,
+      trackInfoFormatResolutionOrder,
       trackInfoMarqueeTitle: data.trackInfoMarqueeTitle
     };
     const current = np.getConfigValue('screen.nowPlaying');
@@ -301,6 +312,16 @@ class ControllerNowPlaying {
     }
   }
 
+  configSaveFormatIconStyles(data: Record<string, any>) {
+    const apply = this.#parseConfigSaveData(data);
+    const current = np.getConfigValue('screen.nowPlaying');
+    const updated = Object.assign(current, apply);
+    np.setConfigValue('screen.nowPlaying', updated);
+    np.toast('success', np.getI18n('NOW_PLAYING_SETTINGS_SAVED'));
+
+    this.#notifyCommonSettingsUpdated(CommonSettingsCategory.NowPlayingScreen);
+  }
+
   configSaveBackgroundStyles(data: Record<string, any>) {
     const apply = this.#parseConfigSaveData(data);
     if (apply.myBackgroundImage === '/RANDOM/') {
@@ -358,6 +379,14 @@ class ControllerNowPlaying {
 
   configSaveDockedMediaFormatSettings(data: Record<string, any>) {
     this.#configSaveDockedComponentSettings(data, 'dockedMediaFormat');
+  }
+
+  configSaveDockedFormatIconSettings(data: Record<string, any>) {
+    this.#configSaveDockedComponentSettings(data, 'dockedFormatIcon');
+  }
+
+  configSaveDockedFormatResolutionSettings(data: Record<string, any>) {
+    this.#configSaveDockedComponentSettings(data, 'dockedFormatResolution');
   }
 
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters
